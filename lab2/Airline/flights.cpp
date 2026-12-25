@@ -32,9 +32,7 @@ vector<string> Aircraft::layout() const {
     return seats;
 }
 
-SeatMap::SeatMap(const Aircraft& plane) {
-    freeSeats = plane.layout();
-}
+SeatMap::SeatMap(const Aircraft& plane) : freeSeats(plane.layout()) {}
 
 bool SeatMap::available(const string& seat) const {
     return find(freeSeats.begin(), freeSeats.end(), seat) != freeSeats.end();
