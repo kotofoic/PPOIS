@@ -1,0 +1,47 @@
+name: Airline lab
+on:
+  push:
+    branches: ["**"]
+    tags: ["lab2-*"]
+    paths: ["lab2/**", ".github/workflows/lab2.yml"]
+  pull_request:
+    paths: ["lab2/**", ".github/workflows/lab2.yml"]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y cppcheck gcovr
+      - name: Static analysis
+        run: cppcheck --std=c++17 --enable=warning,performance,portability --error-exitcode=1 -Ilab2/include lab2/Airline lab2/Tests
+      - name: Unit tests and coverage of the object model
+        shell: bash
+        run: |
+          sources=(lab2/Airline/*.cpp)
+          domain=()
+          for file in "${sources[@]}"; do
+            if [[ "$file" != */main.cpp ]]; then domain+=("$file"); fi
+          done
+          g++ -std=c++17 -Wall -Wextra -Wpedantic --coverage -Ilab2/include "${domain[@]}" lab2/Tests/tests.cpp -o lab-tests
+          ./lab-tests
+          gcovr --filter 'lab2/Airline/' --exclude '.*/main\.cpp' --fail-under-line 90.01
+  windows:
+    needs: quality
+    runs-on: windows-2022
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - run: msbuild lab2/Airline.sln /p:Configuration=Release /p:Platform=x64
+      - run: ./lab2/x64/Release/Tests.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Airline-Windows
+          path: lab2/x64/Release/Airline.exe
+      - name: Publish tagged build
+        if: startsWith(github.ref, 'refs/tags/lab2-')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$env:GITHUB_REF_NAME" lab2/x64/Release/Airline.exe --title "$env:GITHUB_REF_NAME" --generate-notes
