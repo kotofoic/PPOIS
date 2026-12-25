@@ -1,0 +1,27 @@
+---
+# Статический анализ: ошибки, производительность, читаемость, современный C++.
+Checks: >
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  performance-*,
+  readability-*,
+  -readability-identifier-length,
+  -readability-convert-member-functions-to-static,
+  modernize-*,
+  -modernize-use-trailing-return-type,
+  -modernize-use-nodiscard,
+  misc-*,
+  -misc-non-private-member-variables-in-classes,
+  -misc-include-cleaner,
+  -misc-use-anonymous-namespace,
+  cppcoreguidelines-avoid-magic-numbers
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*/(vector|post_machine)/.*'
+CheckOptions:
+  - key: readability-function-size.LineThreshold
+    value: 25
+  - key: readability-function-cognitive-complexity.Threshold
+    value: 15
+  - key: readability-magic-numbers.IgnoredIntegerValues
+    value: '0;1;2'
+...

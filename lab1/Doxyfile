@@ -1,0 +1,21 @@
+# Конфигурация Doxygen для лабораторной работы №1.
+# Запуск: doxygen Doxyfile  (или cmake --build build --target docs)
+PROJECT_NAME           = "ППОИС. Лабораторная работа №1"
+PROJECT_BRIEF          = "Вектор в 3D-пространстве и машина Поста"
+OUTPUT_DIRECTORY       = docs
+OUTPUT_LANGUAGE        = Russian
+INPUT                  = vector post_machine README.md
+FILE_PATTERNS          = *.h *.cpp *.md
+RECURSIVE              = YES
+EXCLUDE_PATTERNS       = */examples/*
+USE_MDFILE_AS_MAINPAGE = README.md
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = YES
+EXTRACT_STATIC         = YES
+SOURCE_BROWSER         = YES
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+HAVE_DOT               = NO
+WARN_IF_UNDOCUMENTED   = YES
+WARN_NO_PARAMDOC       = NO
+QUIET                  = YES
